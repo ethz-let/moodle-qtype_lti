@@ -18,6 +18,7 @@
  * Tests for the external functions.
  *
  * @package qtype_lti
+ * @author Nexterday
  * @copyright 2019 ETH Zurich
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -35,6 +36,7 @@ require_once($CFG->dirroot . '/mod/quiz/locallib.php');
  * The external library can only be loaded by tests that run in their own process.
  *
  * @package qtype_lti
+ * @author Nexterday
  * @copyright 2019 ETH Zurich
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \qtype_lti_external
