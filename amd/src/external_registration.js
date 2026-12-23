@@ -25,6 +25,7 @@
  * @module qtype_lti/external_registration
  * @class external_registration
  * @package qtype_lti
+ * @author Nexterday
  * @copyright 2019 ETH Zurich
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @since 3.5
