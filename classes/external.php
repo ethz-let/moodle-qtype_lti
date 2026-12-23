@@ -742,6 +742,9 @@ class qtype_lti_external extends external_api {
         $DB->delete_records_select('quiz_overview_regrades', $select, $fparams);
         require_once($CFG->dirroot . '/mod/quiz/locallib.php');
 
+        // The quiz classes are namespaced since Moodle 4.2, the old names were removed in Moodle 5.0.
+        $attemptclass = class_exists('\mod_quiz\quiz_attempt') ? '\mod_quiz\quiz_attempt' : 'quiz_attempt';
+
         foreach ($attempts as $attempt) {
             // Need more time for a quiz with many questions.
             core_php_time_limit::raise(300);
@@ -751,7 +754,7 @@ class qtype_lti_external extends external_api {
             $quba = question_engine::load_questions_usage_by_activity($attempt->uniqueid);
 
             $slots = $quba->get_slots();
-            $finished = $attempt->state == quiz_attempt::FINISHED;
+            $finished = $attempt->state == $attemptclass::FINISHED;
             foreach ($slots as $slot) {
                 $qqr = new stdClass();
                 $qqr->oldfraction = $quba->get_question_fraction($slot);
@@ -779,8 +782,14 @@ class qtype_lti_external extends external_api {
             gc_collect_cycles();
         }
 
-        quiz_update_all_attempt_sumgrades($quiz);
-        quiz_update_all_final_grades($quiz);
+        if (class_exists('\mod_quiz\grade_calculator')) {
+            $gradecalculator = \mod_quiz\quiz_settings::create($quiz->id)->get_grade_calculator();
+            $gradecalculator->recompute_all_attempt_sumgrades();
+            $gradecalculator->recompute_all_final_grades();
+        } else {
+            quiz_update_all_attempt_sumgrades($quiz);
+            quiz_update_all_final_grades($quiz);
+        }
         quiz_update_grades($quiz);
 
         return 1;
