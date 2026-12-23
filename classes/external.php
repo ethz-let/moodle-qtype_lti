@@ -709,7 +709,12 @@ class qtype_lti_external extends external_api {
         require_once($CFG->dirroot . '/question/engine/lib.php');
         require_once($CFG->dirroot . '/question/engine/questionusage.php');
 
-        $quiz = $DB->get_record('quiz', array('id' => $id));
+        $quiz = $DB->get_record('quiz', array('id' => $id), '*', MUST_EXIST);
+        $cm = get_coursemodule_from_instance('quiz', $quiz->id, $quiz->course, false, MUST_EXIST);
+
+        $context = context_module::instance($cm->id);
+        self::validate_context($context);
+        require_capability('mod/quiz:regrade', $context);
 
         \core\session\manager::write_close();
         ignore_user_abort(true);
