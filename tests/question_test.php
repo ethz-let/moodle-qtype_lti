@@ -19,7 +19,7 @@
  *
  * @package qtype
  * @subpackage lti
- * @author Amr Hourani <amr.hourani@let.ethz.ch>
+ * @author Nexterday
  * @copyright 2018 ETH Zurich
  * @license http://www.lti.org/license
  */
