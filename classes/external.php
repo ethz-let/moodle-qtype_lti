@@ -298,12 +298,12 @@ class qtype_lti_external extends external_api {
                 $module['id'] = $lti->id;
                 $module['coursemodule'] = $lti->coursemodule;
                 $module['course'] = $lti->course;
-                $module['name'] = external_format_string($lti->name, $context->id);
+                $module['name'] = \core_external\util::format_string($lti->name, $context);
 
                 $viewablefields = [];
                 if (has_capability('mod/lti:view', $context)) {
-                    list($module['intro'], $module['introformat']) = external_format_text($lti->intro, $lti->introformat,
-                                                                                        $context->id, 'qtype_lti', 'intro', null);
+                    list($module['intro'], $module['introformat']) = \core_external\util::format_text($lti->intro,
+                        $lti->introformat, $context, 'qtype_lti', 'intro', null);
 
                     $module['introfiles'] = external_util::get_area_files($context->id, 'qtype_lti', 'intro', false, false);
                     $viewablefields = array('launchcontainer', 'showtitlelaunch', 'showdescriptionlaunch', 'icon', 'secureicon');

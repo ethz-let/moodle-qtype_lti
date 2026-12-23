@@ -289,4 +289,23 @@ class external_test extends \advanced_testcase {
         $this->assertEquals(array($this->student->id => 0.8, $this->otherstudent->id => 0.35), $sumgrades);
         $this->assertStringContainsString('https://tool.org', file_get_contents($dir . '/questions.xml'));
     }
+
+    /**
+     * The external tools of a course are listed with formatted names and descriptions.
+     */
+    public function test_get_ltis_by_courses() {
+        $lti = $this->getDataGenerator()->create_module('lti', array('course' => $this->course->id,
+            'name' => 'Tool & <b>name</b>', 'intro' => '<p>Tool description</p>', 'introformat' => FORMAT_HTML));
+
+        $this->setUser($this->student);
+        $result = \qtype_lti_external::get_ltis_by_courses(array($this->course->id));
+        $result = \core_external\external_api::clean_returnvalue(\qtype_lti_external::get_ltis_by_courses_returns(), $result);
+
+        $this->assertCount(1, $result['ltis']);
+        $this->assertEquals($lti->id, $result['ltis'][0]['id']);
+        $this->assertEquals('Tool &amp; name', $result['ltis'][0]['name']);
+        $this->assertStringContainsString('Tool description', $result['ltis'][0]['intro']);
+        $this->assertEquals(FORMAT_HTML, $result['ltis'][0]['introformat']);
+        $this->assertArrayNotHasKey('password', $result['ltis'][0]);
+    }
 }
