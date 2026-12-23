@@ -22,6 +22,7 @@
  * @module qtype_lti/tool_proxy_card_controller
  * @class tool_card_controller
  * @package qtype_lti
+ * @author Nexterday
  * @copyright 2019 ETH Zurich
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @since 3.5

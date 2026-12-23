@@ -22,6 +22,7 @@
  * @module     qtype_lti/contentitem
  * @class      contentitem
  * @package    qtype_lti
+ * @author  Nexterday
  * @copyright  2019 ETH Zurich
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @since      3.5
