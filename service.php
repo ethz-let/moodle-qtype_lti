@@ -18,7 +18,7 @@
  * LTI web service endpoints
  *
  * @package qtype_lti
- * @copyright Copyright (c) 2019 ETH Zurich
+ * @copyright 2019 ETH Zurich
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 define('NO_DEBUG_DISPLAY', true);
@@ -33,7 +33,7 @@ require_once($CFG->dirroot . '/question/type/lti/servicelib.php');
  * Ensures that LTI always returns a XML message that can be consumed by the caller.
  *
  * @package qtype_lti
- * @copyright Copyright 2019 ETH Zurich
+ * @copyright 2019 ETH Zurich
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class qtype_lti_service_exception_handler {

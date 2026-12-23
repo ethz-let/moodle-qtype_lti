@@ -26,7 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 /**
  * Test helper class for the lti question type.
  *
- * @copyright 2019 ETHz
+ * @copyright 2019 ETH Zurich
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class qtype_lti_test_helper extends question_test_helper {

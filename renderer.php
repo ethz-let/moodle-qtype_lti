@@ -17,8 +17,8 @@
 /**
  *
  * @package qtype_lti
- * @author Amr Hourani amr.hourani@id.ethz.ch
- * @copyright ETHz 2018 amr.hourani@id.ethz.ch
+ * @author Nexterday
+ * @copyright 2018 ETH Zurich
  */
 defined('MOODLE_INTERNAL') || die;
 require_once($CFG->dirroot . '/question/type/rendererbase.php');
