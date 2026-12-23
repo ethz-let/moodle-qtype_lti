@@ -1158,6 +1158,12 @@ class qtype_lti_external extends external_api {
         global $CFG, $DB;
         // Validate parameters passed from web service.
         $params = self::validate_parameters(self::course_backup_by_id_parameters(), array('id' => $id));
+        $id = $params['id'];
+
+        $context = context_course::instance($id);
+        self::validate_context($context);
+        require_capability('moodle/backup:backupcourse', $context);
+
         // Instantiate controller.
         $bc = new backup_controller(\backup::TYPE_1COURSE, $id, backup::FORMAT_MOODLE, backup::INTERACTIVE_NO, backup::MODE_GENERAL,
                                     2);
