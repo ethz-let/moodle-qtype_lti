@@ -17,7 +17,7 @@
 /**
  *
  * @package qtype_lti
- * @author ETH Zurich moodle@ethz.ch
+ * @author Nexterday
  * @copyright 2019 ETH Zurich
  */
 defined('MOODLE_INTERNAL') || die();

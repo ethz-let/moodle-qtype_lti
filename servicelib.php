@@ -18,7 +18,7 @@
  * Utility code for LTI service handling.
  *
  * @package qtype_lti
- * @copyright Copyright 2019 ETH Zurich
+ * @copyright 2019 ETH Zurich
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 defined('MOODLE_INTERNAL') || die();

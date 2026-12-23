@@ -18,7 +18,7 @@
  * Handle the return back to Moodle from the tool provider
  *
  * @package qtype_lti
- * @copyright  Copyright (c) 2019 ETH Zurich
+ * @copyright  2019 ETH Zurich
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
