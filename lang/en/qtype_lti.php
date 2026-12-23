@@ -17,8 +17,8 @@
 /**
  *
  * @package qtype_lti
- * @author Amr Hourani amr.hourani@id.ethz.ch
- * @copyright ETHz 2016 amr.hourani@id.ethz.ch
+ * @author Nexterday
+ * @copyright 2016 ETH Zurich
  */
 $string['pluginname'] = 'External question type (ETH)';
 $string['pluginnamesummary'] = 'With the External question type, one can connect to a question or task created in a different tool.';

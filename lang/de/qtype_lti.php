@@ -17,8 +17,8 @@
 /**
  *
  * @package qtype_lti
- * @author Amr Hourani amr.hourani@id.ethz.ch, Kristina Isacson kristina.isacson@let.ethz.ch
- * @copyright ETHz 2016 amr.hourani@id.ethz.ch
+ * @author Nexterday, Kristina Isacson kristina.isacson@let.ethz.ch
+ * @copyright 2016 ETH Zurich
  */
 $string['pluginname'] = 'Externer Fragetyp (ETH)';
 $string['pluginnamesummary'] = 'Mit dem externen Fragetyp kann man zu einer, in einem anderen System erstellten Frage oder Aufgabe, verbinden.';
